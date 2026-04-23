@@ -1,0 +1,18 @@
+Keypad *                PLACES
+Keypad -                Show / Hide Polybar
+super + Keypad -        Show / Hide Polybar and DWM Bar
+super + shift + q       Exit DWM
+super + q               Kill Client
+super + Escape          Reload sxhkd
+super + Keypad Divide   Reset Gaps
+Keypad Divide           Increase Gaps
+shift + Keypad Divide   Decrease Gaps
+ctrl + shift + L/R      Increase / Decrease Master
+ctrl + shift + U/D      Rotate Stack
+super + space           Rofi
+super + e               Evolution Email
+super + r               Rclone Browser
+super + t               Thunar
+super + v               Virt-Manager
+super + w               Vivaldi
+super + shift + w       Microsoft Edge

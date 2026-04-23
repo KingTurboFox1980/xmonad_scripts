@@ -1,0 +1,141 @@
+modMask + shiftMask, xK_f), sendMessage $ Toggle NBFULL)
+    , ((modMask, xK_q + q = Kill Client
+modMask, xK_r), spawn $ "$HOME/.config/scripts/onedrive-mount.sh" )
+    , ((modMask + controlMask, xK_r), spawn $ "rclone-browser" )
+    , ((modMask, xK_d), spawn $ "~/.config/scripts/dmenu.sh" )
+    , ((0, xK_F10 + F10 = polybar-msg cmd toggle
+modMask, xK_F1), spawn $ "vivaldi-stable" )
+    , ((modMask, xK_F7), spawn $ "virt-manager" )
+    --, ((modMask, xK_F8), spawn $ "thunar" )
+    , ((mod1Mask, xK_space), spawn $ "rofi -theme-str 'window {width: 100%;height: 100%;}' -show drun" )
+    , ((controlMask, xK_space), sendMessage NextLayout)
+    , ((0, xF86XK_Calculator), spawn $ "flatpak run org.gnome.Calculator" )
+    -- , ((modMask, xK_o), spawn $ "p3x-onenote" )
+    , ((modMask, xK_c), spawn $ "code" )
+    -- , ((modMask, xK_e), spawn $ "evolution" ) -- commented out 'e' to avoid conflict with 'atom'
+    , ((modMask, xK_b), spawn $ "flatpak run eu.betterbird.Betterbird" )
+    , ((modMask, xK_g), spawn $ "flatpak run org.geany.Geany" )
+    --, ((modMask, xK_w), spawn $ "vivaldi" )
+    , ((modMask, xK_space), spawn $ "~/.config/rofi/launchers/type-6/launcher.sh" )
+    --, ((modMask + shiftMask , xK_w ), spawn $ "flatpak run com.microsoft.Edge" )
+    , ((modMask, xK_x), spawn $ "~/.config/scripts/powermenu/powermenu.sh" )
+    -- , ((modMask, xK_Return), spawn $ "kitty" )
+    , ((modMask, xK_Escape), spawn $ "missioncenter" )
+
+    -- Hardware HUD Toggle (Keypad Enter)
+    , ((0, xK_KP_Subtract + KP_Subtract = ~/.config/xmonad/scripts/toggle_conky.sh
+0, xK_KP_Subtract), spawn $ "~/.config/scripts/shortcut_key_scripts.sh" ) 
+    , ((modMask, xK_KP_Subtract + KP_Subtract = kitty --class floatterm -e ~/nix_update.sh
+modMask, xK_p), spawn $ "~/.config/polybar/launch.sh" )              
+    , ((0, xK_KP_Add), spawn $ "~/.config/scripts/wallpaper.sh" )               
+    , ((modMask, xK_KP_Add), spawn $ "~/.config/scripts/select_wallpaper_pywal.sh" ) 
+    , ((0, xK_KP_Multiply), spawn $ "~/.config/scripts/help.sh")
+    
+    -- *** GAP CONTROL KEYBINDINGS ***
+    , ((0, xK_KP_Divide), incWindowSpacing 2)           
+    , ((shiftMask, xK_KP_Divide), incWindowSpacing (-2))    
+    , ((modMask, xK_KP_Divide), setWindowSpacing (Border 0 0 0 0)) 
+
+    --, ((modMask, xK_t), spawn $ "thunar" )
+    , ((modMask, xK_KP_Multiply), spawn $ "~/.config/polybar/scripts/keyhintvim.sh")
+    , ((0, xK_F9), spawn $ "~/.config/scripts/redshift.sh" )
+    , ((0, xK_F6), spawn $ "~/.config/scripts/screenoff.sh" )
+    , ((modMask, xK_s), spawn $ "~/.config/scripts/dmenu-websearch.sh" )
+
+    -- ----------------------------------------------------------------------
+    -- ** NEW CYCLEWS & FOLLOW BINDINGS **
+    -- ----------------------------------------------------------------------
+
+    -- Shift Window to Next Workspace and Follow (Mod + Ctrl + J)
+    , ((modMask + controlMask, xK_j), shiftToNext >> nextWS)
+
+    -- Shift Window to Previous Workspace and Follow (Mod + Ctrl + K)
+    , ((modMask + controlMask, xK_k), shiftToPrev >> prevWS)
+    
+    , ((mod1Mask, xK_Tab + Tab = nextWS
+mod1Mask, xK_Tab + Tab = nextWS
+Alt + shiftMask, xK_Tab + Tab = prevWS
+modMask, xK_grave + grave = toggleWS
+modMask + controlMask, xK_j), shiftToNext >> nextWS)
+    , ((modMask + controlMask, xK_k), shiftToPrev >> prevWS)
+
+    -- -------------------------------
+    -- Screen navigation (DUAL MONITOR MAGIC)
+    -- -------------------------------
+
+    -- Focus other screen
+    , ((0, xK_KP_Enter), onNextNeighbour def W.shift >> nextScreen)
+
+    -- Move window to other screen + follow it
+    , ((modMask + shiftMask, xK_Tab), shiftNextScreen >> nextScreen)
+
+    -- ----------------------------------------------------------------------
+    -- ** Scratchpads **
+    -- ----------------------------------------------------------------------
+    , ((myModMask, xK_Return), namedScratchpadAction myScratchpads "terminal")
+    , ((myModMask, xK_F12), namedScratchpadAction myScratchpads "mixer")
+    , ((myModMask + shiftMask, xK_grave), namedScratchpadAction myScratchpads "notes")
+    , ((modMask, xK_v), namedScratchpadAction myScratchpads "virt")
+    , ((myModMask + shiftMask, xK_w), namedScratchpadAction myScratchpads "edge")
+    , ((modMask, xK_w), namedScratchpadAction myScratchpads "vivaldi")
+    , ((modMask, xK_o), namedScratchpadAction myScratchpads "onenote")
+    , ((modMask, xK_e), namedScratchpadAction myScratchpads "thunar")
+    , ((modMask, xK_t), namedScratchpadAction myScratchpads "qbittorrent")
+    , ((myModMask, xK_Escape), namedScratchpadAction myScratchpads "missioncenter")
+    
+    -- ----------------------------------------------------------------------
+    -- ** EXISTING MOVEMENT & LAYOUT BINDINGS **
+    -- ----------------------------------------------------------------------
+
+    -- Shrink/Expand
+    , ((shiftMask + controlMask, xK_Left), sendMessage Shrink)
+    , ((shiftMask + controlMask, xK_Right), sendMessage Expand)
+    -- Sink/Swap
+    , ((0, xK_KP_Delete), withFocused $ windows . W.sink)
+    , ((modMask, xK_KP_Delete), sendMessage (Toggle NBFULL))
+    , ((shiftMask + controlMask, xK_Down), windows W.swapDown)
+    , ((shiftMask + controlMask, xK_Up), windows W.swapUp)
+    -- SUPER + SHIFT KEYS
+    , ((modMask + shiftMask, xK_r + r = xmonad --recompile && xmonad --restart || notify-send 'XMonad' 'Recompile failed' -u critical
+modMask + shiftMask , xK_q + modMask .|. shiftMask , xK_q  = Kill Client
+Ctrl + mod1Mask , xK_Next ), spawn $ "conky-rotate -n")
+    , ((controlMask + mod1Mask , xK_Prior ), spawn $ "conky-rotate -p")
+    --, ((controlMask + mod1Mask , xK_b ), spawn $ "thunar")
+    , ((controlMask + mod1Mask , xK_f ), spawn $ "firefox")
+    , ((controlMask + mod1Mask , xK_i ), spawn $ "nitrogen")
+    , ((controlMask + mod1Mask , xK_p ), spawn $ "~/.config/scripts/picom-toggle.sh")
+    , ((controlMask + mod1Mask , xK_r ), spawn $ "rofi-theme-selector")
+    , ((controlMask + mod1Mask , xK_u ), spawn $ "pavucontrol")
+    --SCREENSHOTS
+    , ((0, xK_Print), spawn $ "flameshot" )
+    --MULTIMEDIA KEYS
+    , ((0, xF86XK_AudioMute + controlMask .|. mod1Mask , xK_Next ), spawn $ "conky-rotate -n")
+    , ((controlMask .|. mod1Mask , xK_Prior ), spawn $ "conky-rotate -p")
+    --, ((controlMask .|. mod1Mask , xK_b ), spawn $ "thunar")
+    , ((controlMask .|. mod1Mask , xK_f ), spawn $ "firefox")
+    , ((controlMask .|. mod1Mask , xK_i ), spawn $ "nitrogen")
+    , ((controlMask .|. mod1Mask , xK_p ), spawn $ "~/.config/scripts/picom-toggle.sh")
+    , ((controlMask .|. mod1Mask , xK_r ), spawn $ "rofi-theme-selector")
+    , ((controlMask .|. mod1Mask , xK_u ), spawn $ "pavucontrol")
+    --SCREENSHOTS
+    , ((0, xK_Print), spawn $ "flameshot" )
+    --MULTIMEDIA KEYS
+    , ((0, xF86XK_AudioMute = $HOME/.config/scripts/volume.sh --toggle
+0, xF86XK_AudioLowerVolume + 0, xF86XK_AudioLowerVolume = $HOME/.config/scripts/volume.sh --dec
+0, xF86XK_AudioRaiseVolume + 0, xF86XK_AudioRaiseVolume = $HOME/.config/scripts/volume.sh --inc
+0, xF86XK_MonBrightnessUp),  spawn $ "xbacklight -inc 5")
+    , ((0, xF86XK_MonBrightnessDown), spawn $ "xbacklight -dec 5")
+    , ((0, xF86XK_AudioPlay), spawn $ "playerctl play-pause")
+    , ((0, xF86XK_AudioNext), spawn $ "playerctl next")
+    , ((0, xF86XK_AudioPrev), spawn $ "playerctl previous")
+    , ((0, xF86XK_AudioStop), spawn $ "playerctl stop")
+    -- XMONAD LAYOUT KEYS (Keep your existing cycle keys)
+    , ((controlMask + mod1Mask , xK_Left + 0, xF86XK_MonBrightnessUp),  spawn $ "xbacklight -inc 5")
+    , ((0, xF86XK_MonBrightnessDown), spawn $ "xbacklight -dec 5")
+    , ((0, xF86XK_AudioPlay), spawn $ "playerctl play-pause")
+    , ((0, xF86XK_AudioNext), spawn $ "playerctl next")
+    , ((0, xF86XK_AudioPrev), spawn $ "playerctl previous")
+    , ((0, xF86XK_AudioStop), spawn $ "playerctl stop")
+    -- XMONAD LAYOUT KEYS (Keep your existing cycle keys)
+    , ((controlMask .|. mod1Mask , xK_Left  = prevWS
+Ctrl + mod1Mask , xK_Right + controlMask .|. mod1Mask , xK_Right  = nextWS

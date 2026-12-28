@@ -1,0 +1,109 @@
+modMask + shiftMask, xK_f), sendMessage $ Toggle NBFULL)
+    , ((modMask, xK_q + q = Kill Client
+modMask + shiftMask, xK_q + q = Kill Client
+modMask, xK_r + r = $HOME/.config/scripts/onedrive-mount.sh
+modMask + controlMask, xK_r + r = rclone-browser
+modMask, xK_d + d = ~/.config/scripts/dmenu.sh
+modMask + shiftMask, xK_b + b = polybar-msg cmd toggle
+modMask, xK_F1 + F1 = vivaldi-stable
+modMask, xK_F7 + F7 = virt-manager
+modMask, xK_F8 + F8 = thunar
+mod1Mask, xK_space + space = rofi -theme-str 'window {width: 100%;height: 100%;}' -show drun
+controlMask, xK_space), sendMessage NextLayout)
+    , ((0, xF86XK_Calculator + controlMask, xK_space), sendMessage NextLayout)
+    , ((0, xF86XK_Calculator = flatpak run org.gnome.Calculator
+modMask, xK_o + o = p3x-onenote
+modMask, xK_c + c = code
+modMask, xK_e + e = evolution
+modMask, xK_b + b = flatpak run eu.betterbird.Betterbird
+modMask, xK_g + g = geany
+modMask, xK_w + w = vivaldi
+modMask, xK_space + space = ~/.config/rofi/launchers/type-6/launcher.sh
+modMask + shiftMask, xK_w + w = flatpak run com.microsoft.Edge
+modMask, xK_x + x = ~/.config/scripts/powermenu/powermenu.sh
+modMask, xK_Return + Return = kitty
+modMask, xK_Escape + Escape = missioncenter
+0, xK_KP_Subtract + KP_Subtract = ~/.config/xmonad/scripts/toggle_conky.sh
+0, xK_KP_Subtract + KP_Subtract = ~/.config/scripts/shortcut_key_scripts.sh
+modMask, xK_KP_Subtract + KP_Subtract = kitty --class floatterm -e ~/nix_update.sh
+modMask, xK_b + b = ~/.config/polybar/launch.sh
+0, xK_KP_Add + KP_Add = ~/.config/scripts/wallpaper.sh
+modMask, xK_KP_Add + KP_Add = ~/.config/scripts/select_wallpaper_pywal.sh
+0, xK_KP_Multiply + KP_Multiply = ~/.config/scripts/help.sh
+modMask, xK_KP_Multiply + KP_Multiply = ~/.config/polybar/scripts/keyhintvim.sh
+0, xK_KP_Divide), incWindowSpacing 2)
+    , ((shiftMask, xK_KP_Divide), incWindowSpacing (-2))
+    , ((modMask, xK_KP_Divide), setWindowSpacing (Border 0 0 0 0))
+
+    -- , ((modMask, xK_t + t = thunar
+0, xK_F9 + F9 = ~/.config/scripts/redshift.sh
+0, xK_F6 + F6 = ~/.config/scripts/screenoff.sh
+modMask, xK_s + s = ~/.config/scripts/dmenu-websearch.sh
+mod4Mask + shiftMask, xK_Escape + Escape = showActivePid
+mod1Mask, xK_Tab + Tab = nextWS
+Alt + shiftMask, xK_Tab + Tab = prevWS
+Ctrl + mod1Mask, xK_Left + Left = prevWS
+Ctrl + mod1Mask, xK_Right + Right = nextWS
+modMask, xK_grave + grave = toggleWS
+modMask + controlMask, xK_j), shiftToNext >> nextWS)
+    , ((modMask + controlMask, xK_k), shiftToPrev >> prevWS)
+
+    --------------------------------------------
+    -- Screen navigation (DUAL MONITOR MAGIC) --
+    --------------------------------------------
+
+    -- Move window to other screen + follow it
+    , ((0, xK_KP_Enter), shiftNextScreen >> nextScreen)
+
+    -----------------
+    -- Scratchpads --
+    -----------------
+    , ((myModMask, xK_Return), namedScratchpadAction myScratchpads "terminal")
+    , ((myModMask, xK_F12), namedScratchpadAction myScratchpads "mixer")
+    , ((myModMask + shiftMask, xK_grave), namedScratchpadAction myScratchpads "notes")
+    , ((modMask, xK_v), namedScratchpadAction myScratchpads "virt")
+    , ((myModMask + shiftMask, xK_w), namedScratchpadAction myScratchpads "edge")
+    , ((modMask, xK_w), namedScratchpadAction myScratchpads "vivaldi")
+    , ((modMask, xK_o), namedScratchpadAction myScratchpads "onenote")
+    , ((modMask, xK_e), namedScratchpadAction myScratchpads "thunar")
+    , ((modMask, xK_t), namedScratchpadAction myScratchpads "qbittorrent")
+    , ((myModMask, xK_Escape), namedScratchpadAction myScratchpads "missioncenter")
+    , ((myModMask, xK_m), namedScratchpadAction myScratchpads "bird")
+    , ((myModMask, xK_c), namedScratchpadAction myScratchpads "code")
+
+    -- Shrink / Expand / Sink / Swap / Focus
+    , ((shiftMask + controlMask, xK_Left), sendMessage Shrink)
+    , ((shiftMask + controlMask, xK_Right), sendMessage Expand)
+    , ((0, xK_KP_Delete), withFocused $ windows . W.sink)
+    , ((modMask, xK_KP_Delete), sendMessage (Toggle NBFULL))
+    , ((shiftMask + controlMask, xK_Down), windows W.swapDown)
+    , ((shiftMask + controlMask, xK_Up), windows W.swapUp)
+    , ((modMask + shiftMask, xK_space), setLayout $ XMonad.layoutHook conf)
+    , ((modMask, xK_j), windows W.focusDown)
+    , ((modMask, xK_k), windows W.focusUp)
+    , ((modMask + shiftMask, xK_m), windows W.focusMaster)
+    , ((modMask + shiftMask, xK_j), windows W.swapDown)
+    , ((controlMask + modMask, xK_Down), windows W.swapDown)
+    , ((controlMask + modMask, xK_Left), sendMessage (IncMasterN 1))
+    , ((controlMask + modMask, xK_Right), sendMessage (IncMasterN (-1)))
+
+    -- SUPER + SHIFT KEYS
+    , ((modMask + shiftMask, xK_r + r = xmonad --recompile && xmonad --restart || notify-send 'XMonad' 'Recompile failed' -u critical
+Ctrl + mod1Mask, xK_Next + Next = conky-rotate -n
+Ctrl + mod1Mask, xK_Prior + Prior = conky-rotate -p
+Ctrl + mod1Mask, xK_b + b = thunar
+Ctrl + mod1Mask, xK_f + f = firefox
+Ctrl + mod1Mask, xK_i + i = nitrogen
+Ctrl + mod1Mask, xK_p + p = ~/.config/scripts/picom-toggle.sh
+Ctrl + mod1Mask, xK_r + r = rofi-theme-selector
+Ctrl + mod1Mask, xK_m + M = pavucontrol
+0, xK_Print + Print = flameshot
+0, xF86XK_AudioMute + 0, xF86XK_AudioMute = $HOME/.config/scripts/volume.sh --toggle
+0, xF86XK_AudioLowerVolume + 0, xF86XK_AudioLowerVolume = $HOME/.config/scripts/volume.sh --dec
+0, xF86XK_AudioRaiseVolume + 0, xF86XK_AudioRaiseVolume = $HOME/.config/scripts/volume.sh --inc
+0, xF86XK_MonBrightnessUp + 0, xF86XK_MonBrightnessUp = xbacklight -inc 5
+0, xF86XK_MonBrightnessDown + 0, xF86XK_MonBrightnessDown = xbacklight -dec 5
+0, xF86XK_AudioPlay + 0, xF86XK_AudioPlay = playerctl play-pause
+0, xF86XK_AudioNext + 0, xF86XK_AudioNext = playerctl next
+0, xF86XK_AudioPrev + 0, xF86XK_AudioPrev = playerctl previous
+0, xF86XK_AudioStop + 0, xF86XK_AudioStop = playerctl stop
